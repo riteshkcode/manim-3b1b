@@ -5,7 +5,7 @@ to beat 1. This is the still that waits for beat 2's narration: a 3x3 weight
 matrix against a 3-vector, the first row live and every other row quiet, the
 arithmetic for that row spelled out, and the sigmoid carrying the result.
 
-Render: bash /workspace/proj/render_still.sh scenes/beat2_still.py Beat2Still /downloads/beat2-still.png
+Render: bash render_still.sh scenes/beat2_still.py Beat2Still out/beat2-still.png
 """
 from manimlib import *
 

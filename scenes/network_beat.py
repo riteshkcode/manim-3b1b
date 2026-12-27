@@ -9,7 +9,7 @@ is lit and glows, so the network reads as alive rather than as a diagram.
 Right: the arithmetic for one output row with the values the film must show,
 0.4(1) + (-0.9)(0) + 0.2(1) = 0.6, then sigma(0.6) on a sigmoid plot.
 
-Render a still:  bash /workspace/proj/render_still.sh
+Render a still:  bash render_still.sh
 """
 from manimlib import *
 

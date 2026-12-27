@@ -17,7 +17,7 @@ from PIL import Image
 from scipy import ndimage
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = "/workspace/study/nn"
+SRC = "study/nn"
 
 # frame second -> (eye state, caption)
 PANELS = [

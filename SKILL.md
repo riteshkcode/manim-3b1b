@@ -577,8 +577,8 @@ Reproduce any of them:
 
 ```bash
 cd "$PROJECT"
-bash render_tilt.sh                       # out/TiltProof.mp4
-bash render_still.sh scenes/network_beat.py NetworkBeat /downloads/still.png
+bash render/render_tilt.sh                # out/TiltProof.mp4
+bash render/render_still.sh scenes/network_beat.py NetworkBeat out/still.png
 ```
 
 ## Where things live

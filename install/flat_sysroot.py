@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download a flat list of Ubuntu jammy dev packages into /workspace/sysroot.
+"""Download a flat list of Ubuntu jammy dev packages into $SYSROOT.
 
 No dependency recursion: only the packages that carry the headers and
 pkg-config files needed to compile manimpango.
@@ -14,9 +14,9 @@ ARCH = "amd64"
 MIRROR = "http://azure.archive.ubuntu.com/ubuntu"
 SUITES = ["jammy", "jammy-updates"]
 COMPS = ["main", "universe"]
-CACHE = "/workspace/apt/Packages-{0}-{1}-{2}.gz"
-SYSROOT = "/workspace/sysroot"
-DEBDIR = "/workspace/debs"
+CACHE = os.environ.get("CACHE_DIR", "/tmp/manim-apt") + "/Packages-{0}-{1}-{2}.gz"
+SYSROOT = os.environ.get("SYSROOT", "/tmp/manim-sysroot")
+DEBDIR = os.environ.get("DEBDIR", "/tmp/manim-debs")
 
 
 def fetch(url, path):

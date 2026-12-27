@@ -10,7 +10,7 @@ Notes for this box:
 - Plain text is CMU Serif, installed from the TeX cm-unicode fonts.
 - The surface needs explicit shading: the default reads as flat grey.
 
-Run (720p60):  bash /workspace/proj/render_tilt.sh
+Run (720p60):  bash render_tilt.sh
 """
 from manimlib import *
 

@@ -6,7 +6,7 @@ lit from a single dendrite tip through the soma and down the axon. Everything
 else is dim structure at 0.20 opacity. No labels: the narration carries the
 words at this moment.
 
-Render:  bash /workspace/proj/render_still.sh scenes/neuron_still.py NeuronStill /downloads/neuron-still.png
+Render:  bash render_still.sh scenes/neuron_still.py NeuronStill out/neuron-still.png
 """
 from manimlib import *
 

@@ -74,9 +74,13 @@ The document is the skill; the directory is shaped the way a skill directory is 
 to be - `SKILL.md` at the root, with everything it references beside it.
 
 ```bash
-git clone https://github.com/<account>/manim-3b1b.git
-cp -r manim-3b1b ~/.claude/skills/manim-3b1b        # or wherever your skills live
+git clone https://github.com/OWNER/manim-3b1b.git   # the address of this repository
+cp -r manim-3b1b /path/to/your/skills/manim-3b1b
 ```
+
+`/path/to/your/skills` is wherever the agent you use reads skills from - it differs by
+tool and by machine, so the repository does not assume one. What matters is that
+`SKILL.md` ends up at the root of a directory called `manim-3b1b`.
 
 Any installer that reads a `SKILL.md` with a directory around it works unchanged: the
 front matter is at the top of `SKILL.md`, and every path it mentions is relative to the

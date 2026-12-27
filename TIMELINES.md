@@ -1,7 +1,7 @@
 # Timelines: 3b1b reference videos
 
 Frames captured at a 10 s grid from the user's signed-in session, video canvas only.
-Frame files: `/workspace/study/<video>/<seconds>.jpg`, e.g. `nn/00060.jpg` = 0:60.
+Frame files: `study/<video>/<seconds>.jpg`, e.g. `nn/00060.jpg` = 0:60.
 Change points computed with `proj/study/diff_scan.py` (96x54 grey thumbnails, mean
 absolute difference between consecutive frames).
 

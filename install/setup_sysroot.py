@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download Ubuntu jammy dev packages and extract into /workspace/sysroot.
+"""Download Ubuntu jammy dev packages and extract into $SYSROOT.
 
 Needed because manimpango (a manimgl dependency) has no Linux wheels and must
 be compiled against pango headers, which are not installed and cannot be
@@ -15,9 +15,9 @@ ARCH = "amd64"
 MIRROR = "http://archive.ubuntu.com/ubuntu"
 SUITES = ["jammy", "jammy-updates", "jammy-security"]
 COMPS = ["main", "universe"]
-CACHE = "/workspace/apt/Packages-{0}-{1}-{2}.gz"
-SYSROOT = "/workspace/sysroot"
-DEBDIR = "/workspace/debs"
+CACHE = os.environ.get("CACHE_DIR", "/tmp/manim-apt") + "/Packages-{0}-{1}-{2}.gz"
+SYSROOT = os.environ.get("SYSROOT", "/tmp/manim-sysroot")
+DEBDIR = os.environ.get("DEBDIR", "/tmp/manim-debs")
 
 
 def fetch(url, path):

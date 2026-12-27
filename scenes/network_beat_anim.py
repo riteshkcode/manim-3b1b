@@ -9,7 +9,7 @@ Order of events, timed so the whole beat is about 11 seconds:
   6.8  the sigmoid axis appears, the curve traces, the dot rides to 0.6
  10.4  hold on the finished frame
 
-Render:  bash /workspace/proj/render_beat.sh
+Render:  bash render_beat.sh
 """
 from manimlib import *
 

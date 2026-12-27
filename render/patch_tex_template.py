@@ -7,10 +7,13 @@ keeps every other package and makes Tex() work; \\mathscr and \\calligra simply
 become undefined, which fails loudly rather than silently rendering the wrong
 glyph.
 """
+import os
 import shutil
 import time
 
-PATH = "/home/sandbox/.local/lib/python3.10/site-packages/manimlib/tex_templates.yml"
+import importlib.util
+_spec = importlib.util.find_spec("manimlib")
+PATH = os.path.join(os.path.dirname(_spec.origin), "tex_templates.yml")
 DROP = [r"\usepackage{mathrsfs}", r"\usepackage{calligra}", r"\usepackage{wasysym}"]
 
 src = open(PATH, encoding="utf-8").read()

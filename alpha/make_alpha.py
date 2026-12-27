@@ -8,7 +8,7 @@
 4. Draw two eyes inside that counter, since it is the only dark field on the glyph.
 5. Emit the four states used for review: neutral, blink, look up, look sideways.
 
-Output: /workspace/proj/alpha/alpha_<state>.png (RGBA, transparent background)
+Output: alpha/alpha_<state>.png (RGBA, transparent background)
 """
 import os
 import subprocess

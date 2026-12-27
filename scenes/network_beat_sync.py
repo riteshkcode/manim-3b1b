@@ -22,7 +22,7 @@ The visual beats are placed on those boundaries:
  17.00  "= 0.6" lands, just before "one absurd fact" finishes
  18.00  end
 
-Render:  bash /workspace/proj/render_sync.sh
+Render:  bash render_sync.sh
 """
 import os
 
