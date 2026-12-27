@@ -1,0 +1,23 @@
+// Frame capture from a YouTube video, in-page, no download.
+// 1. open https://www.youtube-nocookie.com/embed/<VIDEO_ID>?autoplay=1&mute=1
+//    (the embed player skips the pre-roll ad that blocks the main watch page)
+// 2. run this in the page with START/END/STEP replaced; it returns base64 JPEGs
+// 3. save each frame as study2/<name>/<seconds padded to 5>.jpg
+const v = document.querySelector("video");
+v.pause(); v.muted = true;
+const c = document.createElement("canvas");
+c.width = 320; c.height = 180;              // 480x270 for closer reading
+const ctx = c.getContext("2d");
+const times = []; for (let t = START; t < END; t += STEP) times.push(t);
+const out = [];
+for (const t of times) {
+  v.currentTime = t;
+  await new Promise(r => {
+    const done = () => { v.removeEventListener("seeked", done); r(); };
+    v.addEventListener("seeked", done);
+    setTimeout(r, 1200);                     // never hang on a missed seek
+  });
+  ctx.drawImage(v, 0, 0, c.width, c.height);
+  out.push([t, c.toDataURL("image/jpeg", 0.5).split(",")[1]]);
+}
+return JSON.stringify({ dur: v.duration, frames: out });

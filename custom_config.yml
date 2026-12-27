@@ -1,0 +1,10 @@
+directories:
+  base: "."
+  subdirs:
+    output: "out"
+camera:
+  resolution: (1280, 720)
+  fps: 60
+  background_color: "#000000"
+text:
+  font: "CMU Serif"
