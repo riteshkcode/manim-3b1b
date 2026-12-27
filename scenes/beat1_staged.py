@@ -8,7 +8,6 @@ Changes from the first re-cut, from his notes on the sheet:
   * scaffolding dims to its floor as each node is made, so the collapse happens in a
     frame holding four nodes and nothing else
   * the opening mosaic has presence before anything else happens
-  * the narrator enters here, because this is where the viewer meets it
 
 Clause boundaries from ml-001 (silencedetect): 0.20, 2.72, 3.15, 4.44, 4.81, 7.54,
 8.20, 11.60, 12.27, 14.84, 15.58, 17.51.
@@ -60,10 +59,6 @@ class Beat1Staged(Scene):
         self.p(LaggedStartMap(FadeIn, mosaic, lag_ratio=0.03), run_time=1.7)
         self.p(mosaic.animate.set_opacity(0.30).scale(1.15), run_time=0.35)
 
-        # the narrator arrives here: this is where the viewer meets it
-        narrator = AlphaNarrator(height=1.4)
-        narrator.move_to(LEFT * 5.3 + DOWN * 1.7)
-        self.p(FadeIn(narrator, shift=UP * 0.15), run_time=0.5)
         self.sync(3.15)
 
         nodes = VGroup()
@@ -127,7 +122,6 @@ class Beat1Staged(Scene):
         node1.move_to([NODE_X[0], NODE_Y, 0])
         self.p(Transform(code, node1), run_time=0.55)
         nodes.add(code)
-        self.p(narrator.look_at_anim(code, run_time=0.3), run_time=0.3)
         self.sync(4.81)
 
         # ---- clause 3: a protein folding in depth ---------------------------
@@ -156,7 +150,6 @@ class Beat1Staged(Scene):
                        fill_opacity=1.0).move_to([NODE_X[1], NODE_Y, 0])
         self.p(FadeIn(node2, scale=1.6), run_time=0.4)
         nodes.add(node2)
-        self.p(narrator.look_at_anim(node2, run_time=0.3), run_time=0.3)
         self.sync(8.20)
 
         # ---- clause 4: a lattice, one stone landing -------------------------
@@ -179,7 +172,6 @@ class Beat1Staged(Scene):
                        fill_opacity=1.0).move_to([NODE_X[2], NODE_Y, 0])
         self.p(FadeIn(node3, scale=1.6), run_time=0.4)
         nodes.add(node3)
-        self.p(narrator.look_at_anim(node3, run_time=0.3), run_time=0.3)
         self.sync(12.27)
 
         # ---- clause 5: noise resolving into an image ------------------------
@@ -202,7 +194,6 @@ class Beat1Staged(Scene):
                        fill_opacity=1.0).move_to([NODE_X[3], NODE_Y, 0])
         self.p(FadeIn(node4, scale=1.6), run_time=0.4)
         nodes.add(node4)
-        self.p(narrator.look_at_anim(node4, run_time=0.3), run_time=0.3)
         self.sync(15.58)
 
         # ---- clause 6: the four collapse into one ---------------------------
@@ -213,5 +204,4 @@ class Beat1Staged(Scene):
         self.p(Transform(nodes, one), run_time=0.6)
         self.p(one.animate.scale(1.18), run_time=0.25)
         self.p(one.animate.scale(1 / 1.18), run_time=0.25)
-        self.p(narrator.look_at_anim(one, run_time=0.35), run_time=0.35)
         self.sync(17.55)

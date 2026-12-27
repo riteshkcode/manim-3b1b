@@ -50,9 +50,10 @@ scenes/             the scene code that was actually rendered here:
                       beat1_recut.py     the retimed cut
                       beat1_staged.py    a six-clause beat built to the grammar
                       beat2_still.py     matrix x vector still
-                      alpha_narrator.py  the alpha narrator (eyes, blink, gaze, walk)
                       smoke.py           install check
-alpha/              the narrator's LaTeX/raster pipeline (panels, strip, make_alpha)
+                    (there is no narrator: the director removed it from the film; where the
+                     film addresses the viewer the screen uses type on the beat plus a
+                     visual already in motion, see MAPPING.md section 16)
 render/             the render scripts: still, tilt proof, beats, parts, audio mux,
                     numbered contact sheet, and the TeX-template patch
 tools/study/        capture_js.txt  - the in-page frame capture script
@@ -62,7 +63,7 @@ hd60.yml            1920x1080 @ 60 for master renders
 sync_config.yml     the retimed beat's config
 install/            the no-root pango/cairo sysroot builder used to compile manimpango
 evidence/grammar/   the measured frame grids: nn-0-110s, wf-twopane, grammar-seq
-evidence/narrator/  the narrator: glyph states, blink/gaze behaviours, in-context frame
+evidence/narrator/  historical: the removed narrator's glyph states and behaviour proofs
 evidence/renders/   the rendered proofs: tilt proof clip, network still, neuron still,
                     beat 2 still, beat 1 sheet + clip, narrator clips, network beat + audio
 study2/             the 4-second frame sets the measurement ran on (nn/, gd/, fo/),

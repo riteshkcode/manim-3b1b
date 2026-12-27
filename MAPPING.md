@@ -225,45 +225,54 @@ later can be reached by pushing into the innermost circle.
 
 ---
 
-## 16. The narrator column (rule, added after his correction)
+## 16. Address (rule, replaced after his correction: no character, anywhere)
 
-The creature is not in every video and not in every beat. It appears only where the
-film has to address the viewer: when something is being explained to them, or when
-the film is telling them they have been fooled. Where the visual carries the idea by
-itself, the narrator stays out, because a figure in the frame dilutes the thing it
-stands beside.
+There is no mascot in this film. The earlier rule put a small figure in the frame
+wherever the film addressed the viewer; he has cut that entirely, so the question the
+column answers is no longer "who is on screen" but "what does the screen do when the
+film turns to the viewer". Two things, and only these two:
 
-| trigger class | narrator | why |
-|---------------|----------|-----|
-| T1 list | no | the objects are the content; a narrator competes with them |
-| T2 quantity | no | the number is the subject; it needs the frame |
-| T3 objection | **yes** | the film is answering the viewer's question, so someone has to be asking it |
-| T4 naming | no | naming is the object's job; a label does it better than a figure |
-| T5 comparison | no | two objects side by side need no commentator |
-| T6 resolution | no | the collapse is the argument; a narrator would soften it |
-| T7 process | no | a step changing is self-evident; a figure watching it adds nothing |
-| T8 scale | no | the pull-back is the point, and a figure would need to be tiny to survive it |
-| T9 correction | **yes** | the film is telling the viewer they were wrong, which is address |
-| T10 turn | rarely | only if the new question is put to the viewer in words |
-| T11 dismissal | **yes** | "no magic, no hidden consciousness" is the film speaking to a belief the viewer holds |
+1. **Typography that lands on the beat.** The line the film is saying to the viewer
+   appears as Computer Modern text, placed on the clause boundary it belongs to, and
+   it is the brightest thing in the frame while it holds.
+2. **A visual that is already moving.** The address never lands on a still frame. The
+   diagram underneath keeps travelling: a push-in, a collapse, an object already on
+   its way somewhere. The viewer is being told something, so the picture must not stop
+   to listen.
 
-Per beat, with the yes rows justified:
+Everything else stays out. No eyes, no creature, no character of any kind, in any
+beat, in any batch.
 
-| beat | narrator | why |
-|------|----------|-----|
-| 1 the four breakthroughs | no | four objects arriving and collapsing; the visual is the whole sentence |
-| 2 only arithmetic | no | T2 and T8; the grid and the counter are the argument |
-| 3 the two traps | **yes, first appearance** | T3 and T9: the film tells the viewer they have been fooled before, which is address, and this is the first place it earns being on screen |
-| 4 the map | no | T1 and T7; the ladder climbing is the content |
-| 5 who this is for | **yes** | the line turns to the viewer directly ("if you are already an engineer") |
-| 6 four things that break | no | four subjects, four moves; a narrator would sit in front of the evidence |
-| 7 the mental shift | no | T7; the pipeline is doing the talking |
-| 8 why rules break | **yes** | T9 three times over: each counterexample corrects the viewer's guess |
-| 9 the flip | no | T7; the pipeline inverting is the idea |
-| 10 nested circles | no | T4 and T7; the rings and their labels carry it |
-| 11 the innermost ring | no | T6; the push into the third circle ends the section, and the narrator returns when the film next addresses the viewer |
+| trigger class | what the screen does | why |
+|---------------|----------------------|-----|
+| T1 list | nothing extra | the objects are the content; a caption would compete with them |
+| T2 quantity | the counter is the address | the number is the subject; it needs the frame |
+| T3 objection | a question set in type, diagram still moving | the viewer's question is being named |
+| T4 naming | the label | naming is the object's job |
+| T5 comparison | nothing extra | two objects side by side need no commentator |
+| T6 resolution | nothing extra | the collapse is the argument |
+| T7 process | nothing extra | a step changing is self-evident |
+| T8 scale | the pull-back | the camera is the sentence |
+| T9 correction | the correction in type over a moving visual | the film is telling the viewer they were wrong |
+| T10 turn | type, only if the new question is put to the viewer in words | |
+| T11 dismissal | the line in type, held | "no magic, no hidden consciousness" is spoken to a belief the viewer holds |
 
-Consequence for what is built: the alpha comes out of beat 1. Its first appearance
-is beat 3, on the first trap, where the film says the viewer has fallen for a fluffy
-analogy before. The mobject and its behaviours stay as they are; only the placement
-changes.
+Per beat:
+
+| beat | address | what it is |
+|------|---------|------------|
+| 1 the four breakthroughs | none | four objects arriving and collapsing; the visual is the whole sentence |
+| 2 only arithmetic | none | the grid and the counter are the argument |
+| 3 the two traps | type on the beat | the two boxes are named in type; the equations keep bursting while the line lands |
+| 4 the map | none | the ladder climbing is the content |
+| 5 who this is for | type on the beat | the cards are the address; the strike lands on the clause |
+| 6 four things that break | labels only | XGBoost, O(n2), Hallucination: each is a name under a shape |
+| 7 the mental shift | none | the pipeline is doing the talking |
+| 8 why rules break | one line in type | "every edge case, forever" over the exploding tree |
+| 9 the flip | type on the beat | the pipeline inverting is the idea; the caption lands with it |
+| 10 nested circles | ring labels | the rings and their labels carry it |
+| 11 the innermost ring | none | the push into the third circle ends the section |
+
+Consequence for what is built: the alpha module is deleted from the project
+(scenes/alpha_narrator.py is gone and filmkit.py no longer imports it). Nothing in the
+pipeline can reintroduce it. The batch rebuild renders no character at all.
