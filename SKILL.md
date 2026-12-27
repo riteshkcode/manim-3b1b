@@ -189,7 +189,7 @@ Each is a move that recurs, with where it was seen and how to build it.
 9. **Two-pane live build.** Source on the left, the live render on the right, neither
    full-screened, one parameter per iteration. [watched: the workflow video's frames]
 10. **Collapse.** Several objects converge into one, which becomes the next subject.
-    [inference from the grammar; built as beat 1's ending, not yet ruled on]
+    [inference from the grammar; built and approved as beat 1's ending]
 11. **Dim, don't delete.** The old subject stays at 0.1-0.2 opacity when the argument
     moves on. [watched: nn 1:00-1:40]
 12. **Hold the resolution.** After a collapse or a landing, hold the frame for about a
@@ -577,8 +577,8 @@ Reproduce any of them:
 
 ```bash
 cd "$PROJECT"
-bash render/render_tilt.sh                # out/TiltProof.mp4
-bash render/render_still.sh scenes/network_beat.py NetworkBeat out/still.png
+bash render_tilt.sh                       # out/TiltProof.mp4
+bash render_still.sh scenes/network_beat.py NetworkBeat /downloads/still.png
 ```
 
 ## Where things live
@@ -619,3 +619,72 @@ the project, together with the older per-video `TIMELINES.md`.
 6. Camera move motivated by the idea (reveal, zoom to detail, orbit to depth), never decorative.
 7. Reviewed at 720p60 from a checkpoint still before any video render; 1080p60 master only after the beat is approved.
 8. If the beat is timed to narration: phrase boundaries measured from the wav (silencedetect), not guessed, and every visual change lands on one.
+
+---
+
+## What the Batch 1 rebuild taught (2026-12-28, from the director's notes)
+
+Five rules that were not in this document and cost a whole evening to learn. They are
+requirements, not taste. Each one came from him looking at a frame and saying it was wrong.
+
+**1. A visual lands on its clause. It never leads the narration.**
+The frame before a clause holds what the previous clause left, and the new object arrives
+as the word is spoken. The failure mode is subtle: an animation that starts at 2.0 s for a
+word spoken at 2.6 s reads as "the picture is ahead of the voice" even though the beat's
+total length is right. Build the beat as `sync(t)` → `play(arrival)` at every clause
+boundary, with the boundary measured from that beat's own wav, and prove it by extracting
+frames at the boundaries and looking at them, not by trusting the timeline.
+
+**2. Hero scale is measured off frames, at 55-70 percent.**
+Do not judge scale by eye from a contact sheet: sheet tiles are small and lie. Extract the
+frame, take the bounding box of everything above the black background, and report height
+and width as a fraction of the frame. A hero that fills 75 percent of the height and 32
+percent of the width is a narrow object in a wide frame, and it reads small on a phone.
+For round objects in 16:9, height is the binding dimension: a circle cannot fill 55-70
+percent of the width without running off the frame.
+
+**3. Density is a requirement, not a preference.**
+"10 by 10" means a 10x10 grid, not a 3x3 standing in for it. If the line says billions of
+multiplications, the frame shows a field of them at once, in waves, each one carrying a
+correct product, with the counter over it. A single tidy example says the opposite of what
+the line says. Sample-size visuals are the most common way a technically correct beat
+still fails.
+
+**4. If he names a thing with a third dimension, build it in three dimensions.**
+A "game" is a board with depth, stones as shaded spheres sitting on intersections, seen at
+an angle. A loss function is a `Surface` bowl; a gradient is a sphere riding it; a network
+is spheres and `Line3D` edges with real z; attention is arcs at different depths; diffusion
+is a volume of spheres; a reward loop is a `Torus`. Flat icons for these are the thing he
+rejects by name. `Surface` takes `color` as its FIRST positional argument and `uv_func` is
+a method, so subclass it; `Sphere`, `Torus`, `Cube` and `Line3D` are not VMobjects, so group
+them with `Group`, never `VGroup`.
+
+**5. A tilted camera drags the text with it. Billboard the labels.**
+Under `reorient(phi, theta)` every flat label in the scene plane comes out rotated and
+squashed. To make text present flat and horizontal while the geometry keeps its tilt,
+apply the inverse of the camera's orientation to each label about its own centre:
+
+```python
+face = [lab.animate.rotate(theta * DEGREES, axis=OUT)      # theta is the reorient value
+                  .rotate(-phi * DEGREES, axis=RIGHT) for lab in labels]
+self.p(self.camera.frame.animate.reorient(phi, theta, 0, center, height), *face)
+```
+
+For `reorient(48, -32, ...)` that is `rotate(+32, OUT)` then `rotate(-48, RIGHT)`. The
+opposite signs put the text edge-on; leaving the text in the plane is what he complains
+about. Labels spaced along a tilted ladder also compress vertically, so stagger or shorten
+them: the upper stops' long names collide at 24 pt unless they are separated.
+
+HUD elements have the same problem and a cheaper fix: `mob.fix_in_frame()` pins a mobject
+to the frame, so docked badges stay on the bottom edge while the camera tilts underneath.
+
+**6. The narration is the clock. Cut the visual, never pad the audio.**
+If a beat renders 0.7 s past its wav, the fix is to shorten the animation, not to pad the
+audio to fit the picture: the wav lengths are the film's timing, and padding one beat
+shifts every clause after it. On the mix: cues sit at roughly 0.05-0.10 of the voice,
+every cue gets a few milliseconds of raised-cosine edge so nothing starts on a step, and
+the sharp ones (ticks, clicks, clacks) get darker rather than louder. Peak stays the voice.
+
+**7. A glow added with `self.add(...)` is a separate object and does not leave with its
+parent.** Fading out the object leaves the halo behind, dim, for the rest of the beat. Keep
+the halo in a variable and fade both.
