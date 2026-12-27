@@ -65,7 +65,8 @@ evidence/grammar/   the measured frame grids: nn-0-110s, wf-twopane, grammar-seq
 evidence/narrator/  the narrator: glyph states, blink/gaze behaviours, in-context frame
 evidence/renders/   the rendered proofs: tilt proof clip, network still, neuron still,
                     beat 2 still, beat 1 sheet + clip, narrator clips, network beat + audio
-study/ study2/      the frame sets the measurement ran on (see "What is missing")
+study2/             the 4-second frame sets the measurement ran on (nn/, gd/, fo/),
+                    961 JPEGs named by timestamp
 ```
 
 ## Install it as a skill
@@ -153,15 +154,20 @@ The document tags every claim, and these are the ones to be suspicious of:
 - **The rule set was measured on three chapters** - neural networks, gradient descent and
   Fourier series. It is a claim about those films, not about every video 3b1b has made.
 
-## What is missing, and why
+## What is and is not in the repository
 
-- **The individual frame JPEGs are not in this repository yet.** They lived only on the
-  machine the study was run on, and the frame sets (`study2/gd`, `study2/fo`, `study2/nn`,
-  and the 10-second grid in `study/`) were lost when that machine was rebuilt. The
-  measurement is reproducible from `tools/study/` and the video IDs above; the frames are
-  being re-captured and will land in `study/` and `study2/` under the names the document
-  uses. Every timestamp the document cites falls on a 4-second sample, so a re-capture
-  restores the full chain from claim to frame.
+- **The 4-second frame sets are in `study2/`** - 961 frames, one JPEG per sample, 320x180,
+  named by their timestamp in seconds (`study2/gd/01040.jpg` = 17:20). They were re-captured
+  after the study machine was rebuilt, and re-running `tools/study/diff_scan.py` over them
+  reproduces the table at the top of this README: `nn` matches on every figure, `gd` matches
+  on the 90th percentile, the largest change and its 8 hard changes, `fo` matches on the
+  median, the largest change and the single hard change at 23:56. The medians on `gd` differ
+  slightly (0.019 against 0.023) because a re-captured frame lands a fraction of a second
+  off; the numbers that carry the claim are reproduced.
+- **The 10-second grid (`study/`) is not included.** It was the first, coarser pass; the
+  4-second sets superseded it for every claim in the document, and its `gd/` folder turned
+  out to be a different 3b1b video (probability, not gradient descent). It is not needed to
+  check anything here.
 - **`videos/` and `manimgl/`** - the clones of 3b1b's scene source and engine source that
   the document cites by file and line - are not vendored here. Clone them:
 
