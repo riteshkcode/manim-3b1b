@@ -75,7 +75,7 @@ The document is the skill; the directory is shaped the way a skill directory is 
 to be - `SKILL.md` at the root, with everything it references beside it.
 
 ```bash
-git clone https://github.com/OWNER/manim-3b1b.git   # the address of this repository
+git clone https://github.com/riteshkcode/manim-3b1b.git   # the address of this repository
 cp -r manim-3b1b /path/to/your/skills/manim-3b1b
 ```
 
