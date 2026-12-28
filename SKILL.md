@@ -688,3 +688,32 @@ the sharp ones (ticks, clicks, clacks) get darker rather than louder. Peak stays
 **7. A glow added with `self.add(...)` is a separate object and does not leave with its
 parent.** Fading out the object leaves the halo behind, dim, for the rest of the beat. Keep
 the halo in a variable and fade both.
+
+## 2026-12-28 - The left/right layout rule (permanent)
+
+Every concept in this film follows one shape, and the shape is not decorative: it is
+how the eye is told what the narration is doing.
+
+1. **Open live.** A new concept arrives large and alive across the centre of the
+   frame, before anything is named. It shimmers, scans or settles; the audience sees
+   the whole thing working first.
+2. **Shrink left.** The moment the narration zooms into one piece of it, the whole
+   grid scales down and glides LEFT. Never a hard cut to black, never covered by a
+   floating box. The shrink is one animation, not two: `whole.animate.scale(0.58).move_to(LEFT_STAGE)`.
+3. **Detail right.** The extracted piece pulls cleanly out to the RIGHT, at the same
+   height as the thing it came from (`RIGHT * 3.45 + UP * <source row's y>`), so the
+   eye travels horizontally, not diagonally.
+4. **Connect.** One arrow, stroke width 2.5, from the exact source element to the
+   detail, coloured by what it points at, animated as the narrator names the item.
+   `connector(src, dst, colour)` starts at `src.get_right()`.
+
+Two practical rules learned the hard way:
+
+- A detail card is ONE card holding plain `Text` values, not a mini-table of
+  rectangles. Cell rectangles inside a card fight their own text and the arrowhead
+  lands on the values.
+- `FadeIn(VGroup(...))` and `FadeIn(child)` in the same `play` call leaves the child
+  invisible: the two animations overwrite each other. Fade the group only.
+- For depth on a pulled-out element use `reorient(phi, 0, 0, ...)`; a nonzero theta
+  rolls the camera and flat things collapse to a line.
+- Where a beat genuinely has nothing to extract, do not force an arrow.
